@@ -4,9 +4,9 @@ public:
         long long ans=1;
         long long mod=1e9+7;
         for(int i=0;i<n;i++){
-            if(i<k) ans=(ans*26*1LL+mod-mod)%mod;
-            else ans = (ans*25*1LL+mod-mod)%mod;
+            if(i<k) ans=(ans*26)%mod;
+            else ans=(ans*25)%mod;
         }
-        return int((ans+mod-mod)%mod);
+        return (int)ans;
     }
 };
