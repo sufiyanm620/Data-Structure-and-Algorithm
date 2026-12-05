@@ -12,9 +12,6 @@ public:
                 if(st.empty()){
                     st.push(i);
                 }
-                    if(st.empty()){
-                        st.push(i);
-                    }
                     else{
                         maxlen=max(maxlen,i-st.top());
                     }
