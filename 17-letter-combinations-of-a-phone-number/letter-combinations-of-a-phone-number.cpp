@@ -1,23 +1,23 @@
 class Solution {
-public: 
+public:
+    vector<string> ans;
+    string res;
     int n;
-    void solve(string &digits,int idx,unordered_map<char,string>& mp,
-    string &res,vector<string> &ans){
-        if(idx==digits.size()){
-            ans.push_back(res);
-            return ;
+    void solve(int i,string& digits,unordered_map<char,string>& mp){
+        if(i==n){
+          ans.push_back(res);
+          return ;
         }
-        char ch = digits[idx];
-        string str=mp[ch];
-        for(int i=0;i<str.size();i++){
-            res.push_back(str[i]);
-            solve(digits,idx+1,mp,res,ans);
-            res.pop_back();
-        }
+       for(char c:mp[digits[i]]){
+           res.push_back(c);
+           solve(i+1,digits,mp);
+           res.pop_back();
+       }
     }
     vector<string> letterCombinations(string digits) {
-         n = digits.size();
         unordered_map<char,string> mp;
+        n=digits.size();
+        if(n==0) return {};
         mp['2']="abc";
         mp['3']="def";
         mp['4']="ghi";
@@ -26,9 +26,7 @@ public:
         mp['7']="pqrs";
         mp['8']="tuv";
         mp['9']="wxyz";
-        vector<string> ans;
-        string res;
-         solve(digits,0,mp,res,ans);
-         return ans;
-     }
+         solve(0,digits,mp);
+        return ans;
+    }
 };
