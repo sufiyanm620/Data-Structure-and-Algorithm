@@ -3,24 +3,23 @@ public:
     vector<vector<int>> ans;
     vector<int> res;
     int n;
-    void solve(vector<int>& nums, int tar,int i){
-        if(i>=n)
-           return ;
+    void solve(int i,vector<int> &can,int tar){
         if(tar==0){
             ans.push_back(res);
-
             return ;
-        }   
-        if(nums[i]<=tar){
-           res.push_back(nums[i]);
-           solve(nums,tar-nums[i],i);
-           res.pop_back();
         }
-        solve(nums,tar,i+1);
+        if(i>=n) return;
+        if(can[i]<=tar){
+        res.push_back(can[i]);
+        solve(i,can,tar-can[i]);
+        res.pop_back();
+        }
+        solve(i+1,can,tar);
+      return;
     }
-    vector<vector<int>> combinationSum(vector<int>& nums, int target) {
-        n=nums.size();
-        solve(nums,target,0);
+    vector<vector<int>> combinationSum(vector<int>& can, int tar) {
+        n=can.size();
+        solve(0,can,tar);
         return ans;
     }
 };
